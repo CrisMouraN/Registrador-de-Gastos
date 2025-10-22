@@ -1,69 +1,92 @@
-import { Link } from 'expo-router';
-import React, { useState } from 'react';
+import * as Network from "expo-network";
+import { Link } from "expo-router";
+import React, { useEffect, useState } from "react";
 import {
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 export default function Index() {
-  const [saldo] = useState(1650.00);
-  const [gastosMes] = useState(2350.00);
-  
+  const [saldo] = useState(1650.0);
+  const [gastosMes] = useState(2350.0);
+  const [isConnected, setIsConnected] = useState(true);
+
+  useEffect(() => {
+    setInterval(() => {
+      getUserConnection();
+    }, 3000);
+  }, [])
+
+  async function getUserConnection() {
+    const connectionState = await Network.getNetworkStateAsync();
+    setIsConnected(connectionState.isConnected!);
+  }
+
   const gastosRecentes = [
-    { id: 1, descricao: 'Supermercado', valor: 120.50 },
-    { id: 2, descricao: 'Combustível', valor: 80.00 },
-    { id: 3, descricao: 'Farmácia', valor: 45.90 },
+    { id: 1, descricao: "Supermercado", valor: 120.5 },
+    { id: 2, descricao: "Combustível", valor: 80.0 },
+    { id: 3, descricao: "Farmácia", valor: 45.9 },
   ];
+
+  if (!isConnected) {
+    return (
+      <SafeAreaView style={styles.containerCentro}>
+          <Text style={styles.textoSemConexao}>Sem conexão disponível! Verificando conexão novamente em instantes...</Text>
+      </SafeAreaView>
+    )
+  }
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.content}>
-        
         <View style={styles.header}>
           <Text style={styles.titulo}>Meus Gastos</Text>
           <Text style={styles.mes}>Setembro 2025</Text>
         </View>
 
-        
         <View style={styles.cardSaldo}>
           <Text style={styles.labelSaldo}>Saldo Atual</Text>
           <Text style={styles.valorSaldo}>
-            R$ {saldo.toFixed(2).replace('.', ',')}
+            R$ {saldo.toFixed(2).replace(".", ",")}
           </Text>
-          
+
           <Text style={styles.labelGastos}>Gastos do Mês</Text>
           <Text style={styles.valorGastos}>
-            R$ {gastosMes.toFixed(2).replace('.', ',')}
+            R$ {gastosMes.toFixed(2).replace(".", ",")}
           </Text>
         </View>
 
-        
         <View style={styles.botoes}>
           <TouchableOpacity style={[styles.botao, styles.botaoReceita]}>
-            <Link href={"/statistics"}><Text style={styles.textoBotao}>Geral</Text></Link>
+            <Link href={"/statistics"}>
+              <Text style={styles.textoBotao}>Geral</Text>
+            </Link>
           </TouchableOpacity>
-          
+
           <TouchableOpacity style={[styles.botao, styles.botaoGasto]}>
-            <Link href={"/expenseslist"}><Text style={styles.textoBotao}>Gastos</Text></Link>
+            <Link href={"/expenseslist"}>
+              <Text style={styles.textoBotao}>Gastos</Text>
+            </Link>
           </TouchableOpacity>
 
           <TouchableOpacity style={[styles.botao, styles.botaoListagem]}>
-            <Link href={"/AddExpenses"}><Text style={styles.textoBotao}>Adicionar Gasto</Text></Link>
+            <Link href="/addexpenses">
+              <Text style={styles.textoBotao}>Adicionar Gasto</Text>
+            </Link>
           </TouchableOpacity>
         </View>
 
-        
         <View style={styles.secaoGastos}>
           <Text style={styles.tituloSecao}>Gastos Recentes</Text>
-          
+
           {gastosRecentes.map((gasto) => (
             <View key={gasto.id} style={styles.itemGasto}>
               <Text style={styles.descricaoGasto}>{gasto.descricao}</Text>
               <Text style={styles.valorGastoItem}>
-                R$ {gasto.valor.toFixed(2).replace('.', ',')}
+                R$ {gasto.valor.toFixed(2).replace(".", ",")}
               </Text>
             </View>
           ))}
@@ -74,9 +97,21 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
+  containerCentro: {
+    flex: 1,
+    backgroundColor: 'white',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20
+  },
+  textoSemConexao: {
+    color: '#4A90E2',
+    textAlign: 'center',
+    fontSize: 25,
+  },
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   content: {
     flex: 1,
@@ -88,43 +123,43 @@ const styles = StyleSheet.create({
   },
   titulo: {
     fontSize: 28,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   mes: {
     fontSize: 16,
-    color: '#666',
+    color: "#666",
     marginTop: 5,
   },
   cardSaldo: {
-    backgroundColor: '#4A90E2',
+    backgroundColor: "#4A90E2",
     borderRadius: 15,
     padding: 25,
     marginBottom: 25,
   },
   labelSaldo: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
     opacity: 0.9,
   },
   valorSaldo: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 32,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 15,
   },
   labelGastos: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 14,
     opacity: 0.8,
   },
   valorGastos: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   botoes: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 15,
     marginBottom: 30,
   },
@@ -132,48 +167,48 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 15,
     borderRadius: 10,
-    alignItems: 'center',
+    alignItems: "center",
   },
   botaoReceita: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: "#4CAF50",
   },
   botaoGasto: {
-    backgroundColor: '#F44336',
+    backgroundColor: "#F44336",
   },
   botaoListagem: {
-    backgroundColor: '#00a6f4',
+    backgroundColor: "#00a6f4",
   },
   textoBotao: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   secaoGastos: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 15,
     padding: 20,
     marginBottom: 20,
   },
   tituloSecao: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 15,
   },
   itemGasto: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   descricaoGasto: {
     fontSize: 16,
-    color: '#333',
+    color: "#333",
   },
   valorGastoItem: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#F44336',
+    fontWeight: "600",
+    color: "#F44336",
   },
 });

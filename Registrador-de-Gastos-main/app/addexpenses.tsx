@@ -133,9 +133,9 @@ export default function AddExpenseScreen({ navigation }: any) {
   );
 }
 
-/* -- estilos (pode colar os mesmos que já tinha) -- */
+
 const styles = StyleSheet.create({
-  /* ... copiei seu styles do original ... */
+  
   container: { flex: 1, backgroundColor: '#f5f5f5' },
   content: { padding: 20 },
   titulo: { fontSize: 24, fontWeight: 'bold', color: '#333', marginBottom: 30, textAlign: 'center' },

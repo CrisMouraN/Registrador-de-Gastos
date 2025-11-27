@@ -6,7 +6,7 @@ import {
   View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { API_URL } from './service/api'; // <- caminho corrigido
+import { API_URL } from './service/api'; 
 
 export default function ExpenseListScreen() {
   const [gastos, setGastos] = useState<any[]>([]);
@@ -62,7 +62,7 @@ export default function ExpenseListScreen() {
   );
 }
 
-/* -- estilos (use os seus ou cole os existentes) -- */
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f5f5' },
   header: { padding: 20, backgroundColor: '#4A90E2' },
